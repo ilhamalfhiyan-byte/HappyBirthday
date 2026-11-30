@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Khaleeda Syifaunnisa | ADMIRABLE 🌙</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  background: linear-gradient(180deg, #050816, #101b3d, #26365e);
+}
+
+/* LANGIT MALAM */
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.moon {
+  position: absolute;
+  top: 65px;
+  right: 12%;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #fff4c2;
+  box-shadow: 0 0 35px #fff4c2, 0 0 80px #fff4c2;
+}
+
+.moon::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 25px;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #101b3d;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 8px white;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.5); }
+}
+
+.shooting-star {
+  position: absolute;
+  top: 15%;
+  left: -100px;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, white);
+  transform: rotate(-25deg);
+  animation: shooting 6s linear infinite;
+}
+
+@keyframes shooting {
+  0% { left: -100px; top: 15%; opacity: 0; }
+  10% { opacity: 1; }
+  30% { left: 110%; top: 50%; opacity: 0; }
+  100% { left: 110%; opacity: 0; }
+}
+
+.cloud {
+  position: absolute;
+  bottom: 0;
+  width: 350px;
+  height: 100px;
+  background: #667da7;
+  opacity: .12;
+  filter: blur(35px);
+  border-radius: 50%;
+  animation: cloudMove 20s linear infinite alternate;
+}
+
+.cloud:nth-child(2) {
+  left: 30%;
+  bottom: 60px;
+  animation-duration: 25s;
+}
+
+.cloud:nth-child(3) {
+  right: 0;
+  bottom: 120px;
+  animation-duration: 30s;
+}
+
+@keyframes cloudMove {
+  from { transform: translateX(-50px); }
+  to { transform: translateX(100px); }
+}
+
+/* LAYER PESTA (KONFETI, KEMBANG API, BALON) */
+.party-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  opacity: 0;
+  animation: confettiDrop var(--dur) cubic-bezier(.25, .46, .45, .94) forwards;
+}
+
+@keyframes confettiDrop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), 105vh, 0) rotateX(540deg) rotateY(360deg) rotateZ(var(--spin));
+  }
+}
+
+.firework-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: fireworkBurst 1.3s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+@keyframes fireworkBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.2);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--fx), var(--fy)) scale(.2);
+  }
+}
+
+.balloon {
+  position: absolute;
+  bottom: -80px;
+  font-size: 34px;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .35));
+  animation: balloonRise var(--bdur) ease-in-out forwards;
+}
+
+@keyframes balloonRise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) translateX(0) rotate(-6deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-55vh) translateX(var(--sway)) rotate(6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-115vh) translateX(calc(var(--sway) * -1)) rotate(-4deg);
+  }
+}
+
+/* KONTEN */
+.container {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px 25px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 25px;
+  background: rgba(255,255,255,.09);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 40px rgba(0,0,0,.25);
+  transition: box-shadow .8s ease, border-color .8s ease;
+  animation: appear 1s ease;
+}
+
+.card.celebrate {
+  border-color: rgba(255, 230, 167, .65);
+  box-shadow: 0 0 45px rgba(255, 230, 167, .3), 0 0 90px rgba(255, 182, 193, .22);
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #ffe6a7;
+}
+
+h2 {
+  font-size: 23px;
+  margin-bottom: 15px;
+  color: #ffe6a7;
+}
+
+p {
+  line-height: 1.7;
+  font-size: 15px;
+  color: #f1f1f1;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ffe6a7, #eabf70);
+  color: #222;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px #ffe6a7;
+}
+
+.step {
+  display: none;
+}
+
+.step.active {
+  display: block;
+  animation: appear .8s ease;
+}
+
+/* KADO */
+.gift {
+  font-size: 90px;
+  margin: 20px 0;
+  animation: giftBounce 2s infinite;
+}
+
+@keyframes giftBounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+/* KUE */
+.cake {
+  position: relative;
+  width: 180px;
+  height: 155px;
+  margin: 25px auto 15px;
+}
+
+.cake-base {
+  position: absolute;
+  bottom: 0;
+  width: 180px;
+  height: 75px;
+  border-radius: 12px 12px 18px 18px;
+  background: linear-gradient(#ffb6c1, #e8799a);
+  box-shadow: 0 8px 15px rgba(0,0,0,.25);
+}
+
+.cake-base::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  width: 100%;
+  height: 12px;
+  background: #fff0d5;
+  border-radius: 50%;
+}
+
+.cake-top {
+  position: absolute;
+  bottom: 62px;
+  left: 10px;
+  width: 160px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffe0e8;
+}
+
+.candle {
+  position: absolute;
+  bottom: 84px;
+  left: 85px;
+  width: 10px;
+  height: 40px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff 0px,
+    #fff 5px,
+    #ff8fa3 5px,
+    #ff8fa3 10px
+  );
+}
+
+.flame {
+  position: absolute;
+  bottom: 124px;
+  left: 83px;
+  width: 14px;
+  height: 22px;
+  background: #ffcf55;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow: 0 0 20px #ffcf55, 0 0 35px rgba(255, 207, 85, .6);
+  transform-origin: bottom center;
+  animation: flicker .45s infinite alternate ease-in-out;
+}
+
+@keyframes flicker {
+  0% { transform: scale(.92, .96) rotate(-4deg); }
+  50% { transform: scale(1.04, 1.06) rotate(2deg); }
+  100% { transform: scale(1.08, 1.1) rotate(5deg); }
+}
+
+.flame.blowing {
+  animation: blowOut .75s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+@keyframes blowOut {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1, 1) rotate(0deg);
+    box-shadow: 0 0 20px #ffcf55;
+  }
+  45% {
+    opacity: .85;
+    transform: translate(10px, -4px) scale(.75, .7) rotate(28deg);
+    box-shadow: 0 0 12px rgba(255, 207, 85, .5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, -10px) scale(.15, .15) rotate(45deg);
+    box-shadow: 0 0 0 transparent;
+  }
+}
+
+.flame.off {
+  display: none;
+}
+
+/* KEJUTAN BUNGA MERIAH */
+.flower-burst {
+  position: absolute;
+  inset: -40px -80px 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.surprise-flower {
+  position: absolute;
+  bottom: 110px;
+  left: 50%;
+  opacity: 0;
+  transform: translate(-50%, 0) scale(.2);
+  filter: drop-shadow(0 0 12px rgba(255, 230, 167, .7));
+  animation: bloomPop 2.4s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+@keyframes bloomPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(.2) rotate(0deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--tx) * .45), calc(var(--ty) * .45)) scale(1.25) rotate(calc(var(--rot) * .4));
+  }
+  75% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--tx) * .9), calc(var(--ty) * .9)) scale(1.05) rotate(calc(var(--rot) * .85));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), var(--ty)) scale(.8) rotate(var(--rot));
+  }
+}
+
+.wish-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.wish {
+  margin: 0;
+  padding: 9px 13px;
+  font-size: 12px;
+  background: rgba(255,255,255,.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,.25);
+}
+
+.wish.selected {
+  background: #ffe6a7;
+  color: #222;
+}
+
+/* PESAN */
+.message {
+  white-space: pre-line;
+  text-align: left;
+  min-height: 100px;
+  font-size: 14px;
+}
+
+.signature {
+  margin-top: 25px;
+  color: #ffe6a7;
+  font-weight: bold;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 11px;
+  opacity: .65;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.links a {
+  margin-top: 18px;
+  padding: 10px 16px;
+  border-radius: 25px;
+  text-decoration: none;
+  color: #222;
+  background: #ffe6a7;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* PARTIKEL */
+.sparkle {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+  color: #ffe6a7;
+  animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) scale(.5); opacity: 1; }
+  to { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+@media (max-width: 400px) {
+  h1 { font-size: 24px; }
+  .card { padding: 28px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky">
+  <div class="moon"></div>
+  <div class="shooting-star"></div>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+</div>
+
+<!-- LAYER EFEK MERIAH -->
+<div class="party-layer" id="partyLayer" aria-hidden="true"></div>
+
+<div class="container">
+  <div class="card" id="mainCard">
+
+    <!-- STEP 1: HADIAH -->
+    <section class="step active" id="step1">
+      <h1>Something Special For Khaleeda ✨</h1>
+
+      <p>
+        Ada sesuatu yang ingin kami sampaikan
+        di hari spesialmu malam ini.
+      </p>
+
+      <div class="gift">🎁</div>
+
+      <p>
+        Sebuah ucapan sederhana dari keluarga besar
+        <b>ADMIRABLE</b> untuk seseorang yang spesial.
+      </p>
+
+      <button onclick="nextStep(2)">Buka Hadiah ✨</button>
+    </section>
+
+    <!-- STEP 2: TIUP LILIN -->
+    <section class="step" id="step2">
+      <h2>Make a Wish! 🌙</h2>
+
+      <p>
+        Sebelum membaca pesan spesial dari kami,
+        buatlah satu harapan terbaikmu.
+      </p>
+
+      <div class="cake">
+        <div class="flower-burst" id="flowerBurst"></div>
+        <div class="cake-base"></div>
+        <div class="cake-top"></div>
+        <div class="candle"></div>
+        <div class="flame" id="flame"></div>
+      </div>
+
+      <p id="wishText">Pilih harapan terbaikmu 💫</p>
+
+      <div class="wish-options">
+        <button class="wish" onclick="chooseWish(this, 'Rezeki Lancar 💰')">
+          Rezeki Lancar
+        </button>
+
+        <button class="wish" onclick="chooseWish(this, 'Selalu Bahagia 🤍')">
+          Selalu Bahagia
+        </button>
+
+        <button class="wish" onclick="chooseWish(this, 'Wishlist Tercapai ✨')">
+          Wishlist Tercapai
+        </button>
+      </div>
+
+      <button id="blowButton" onclick="blowCandle()">
+        Tiup Lilinnya 🕯️
+      </button>
+
+      <button id="continueButton"
+              onclick="nextStep(3)"
+              style="display:none;">
+        Lanjutkan 💌
+      </button>
+    </section>
+
+    <!-- STEP 3: UCAPAN -->
+    <section class="step" id="step3">
+      <h2>Happy Birthday, Khaleeda! 🌷</h2>
+
+      <p style="margin-bottom: 20px;">
+        Special wishes for Khaleeda Syifaunnisa
+        from Admin ADMIRABLE.
+      </p>
+
+      <p class="message" id="message"></p>
+
+      <div class="signature">
+        — Admin ADMIRABLE 🤍
+      </div>
+
+      <div class="links">
+        <a href="https://ig.me/m/iam.atasoge" target="_blank">
+          Instagram
+        </a>
+
+        <a href="https://wa.me/6285353742086?text=Halo%2C%20aku%20udah%20buka%20ucapannya"
+           target="_blank">
+          WhatsApp
+        </a>
+      </div>
+
+      <div class="footer">
+        Made with love by Admin ADMIRABLE ✨
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+// MEMBUAT BINTANG
+const sky = document.querySelector(".sky");
+const partyLayer = document.getElementById("partyLayer");
+
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement("div");
+
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  star.style.animationDuration = (1 + Math.random() * 3) + "s";
+
+  sky.appendChild(star);
+}
+
+// PINDAH HALAMAN
+function nextStep(number) {
+  document.querySelectorAll(".step").forEach(step => {
+    step.classList.remove("active");
+  });
+
+  document.getElementById("step" + number).classList.add("active");
+
+  if (number === 3) {
+    startTyping();
+    createSparkles();
+    launchConfetti(70);
+    launchFirework(22, 22);
+    setTimeout(() => launchFirework(78, 25), 350);
+  }
+}
+
+// PILIH HARAPAN
+function chooseWish(button, wish) {
+  document.querySelectorAll(".wish").forEach(item => {
+    item.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+
+  document.getElementById("wishText").textContent =
+    "Harapanmu: " + wish;
+}
+
+// KEJUTAN BUNGA MERIAH SAAT LILIN PADAM
+function spawnSurpriseFlowers() {
+  const burst = document.getElementById("flowerBurst");
+  burst.innerHTML = "";
+
+  const flowers = ["🌷", "🌸", "🌼", "🌺", "🌻", "💐", "🌹", "🪷"];
+  const configs = [
+    { tx: "-135px", ty: "-95px", rot: "-35deg", delay: 0, size: "28px" },
+    { tx: "-100px", ty: "-140px", rot: "-22deg", delay: 40, size: "25px" },
+    { tx: "-55px", ty: "-165px", rot: "-12deg", delay: 80, size: "30px" },
+    { tx: "0px", ty: "-175px", rot: "5deg", delay: 110, size: "32px" },
+    { tx: "55px", ty: "-165px", rot: "15deg", delay: 140, size: "30px" },
+    { tx: "100px", ty: "-140px", rot: "25deg", delay: 170, size: "25px" },
+    { tx: "135px", ty: "-95px", rot: "38deg", delay: 200, size: "28px" },
+    { tx: "-150px", ty: "-35px", rot: "-45deg", delay: 90, size: "24px" },
+    { tx: "150px", ty: "-35px", rot: "45deg", delay: 130, size: "24px" },
+    { tx: "-80px", ty: "-70px", rot: "-18deg", delay: 190, size: "26px" },
+    { tx: "80px", ty: "-70px", rot: "18deg", delay: 220, size: "26px" },
+    { tx: "-30px", ty: "-115px", rot: "-8deg", delay: 250, size: "24px" },
+    { tx: "30px", ty: "-115px", rot: "10deg", delay: 270, size: "24px" }
+  ];
+
+  configs.forEach((cfg, idx) => {
+    setTimeout(() => {
+      const el = document.createElement("span");
+      el.className = "surprise-flower";
+      el.textContent = flowers[idx % flowers.length];
+      el.style.setProperty("--tx", cfg.tx);
+      el.style.setProperty("--ty", cfg.ty);
+      el.style.setProperty("--rot", cfg.rot);
+      el.style.fontSize = cfg.size;
+
+      burst.appendChild(el);
+
+      setTimeout(() => el.remove(), 2450);
+    }, cfg.delay);
+  });
+}
+
+// KONFETI WARNA-WARNI PENUH LAYAR
+function launchConfetti(count = 90) {
+  const colors = ["#ffe6a7", "#ffb6c1", "#ff8fa3", "#7bdff2", "#b2f7ef", "#ffd166", "#ffffff"];
+
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti-piece";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.backgroundColor = colors[i % colors.length];
+    piece.style.width = (7 + Math.random() * 6) + "px";
+    piece.style.height = (10 + Math.random() * 9) + "px";
+    piece.style.animationDelay = (Math.random() * 0.6) + "s";
+    piece.style.setProperty("--dur", (2.6 + Math.random() * 1.8) + "s");
+    piece.style.setProperty("--drift", ((Math.random() - 0.5) * 220) + "px");
+    piece.style.setProperty("--spin", ((Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 540)) + "deg");
+
+    partyLayer.appendChild(piece);
+    setTimeout(() => piece.remove(), 5000);
+  }
+}
+
+// KEMBANG API DI LANGIT
+function launchFirework(xPercent, yPercent) {
+  const colors = ["#ffe6a7", "#ff8fa3", "#7bdff2", "#ffd166", "#c77dff"];
+  const color = colors[Math.floor(Math.random() * colors.length)];
+  const sparks = 26;
+
+  for (let i = 0; i < sparks; i++) {
+    const spark = document.createElement("div");
+    const angle = (Math.PI * 2 * i) / sparks;
+    const radius = 55 + Math.random() * 75;
+
+    spark.className = "firework-spark";
+    spark.style.left = xPercent + "vw";
+    spark.style.top = yPercent + "vh";
+    spark.style.background = color;
+    spark.style.boxShadow = `0 0 12px ${color}, 0 0 22px ${color}`;
+    spark.style.setProperty("--fx", (Math.cos(angle) * radius) + "px");
+    spark.style.setProperty("--fy", (Math.sin(angle) * radius) + "px");
+
+    partyLayer.appendChild(spark);
+    setTimeout(() => spark.remove(), 1350);
+  }
+}
+
+// BALON MELAYANG KE ATAS
+function launchBalloons(count = 8) {
+  const icons = ["🎈", "🎉", "🎊", "🎈"];
+
+  for (let i = 0; i < count; i++) {
+    const balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.textContent = icons[i % icons.length];
+    balloon.style.left = (8 + Math.random() * 84) + "vw";
+    balloon.style.animationDelay = (i * 0.18) + "s";
+    balloon.style.setProperty("--bdur", (4.2 + Math.random() * 1.6) + "s");
+    balloon.style.setProperty("--sway", ((Math.random() - 0.5) * 70) + "px");
+
+    partyLayer.appendChild(balloon);
+    setTimeout(() => balloon.remove(), 6500);
+  }
+}
+
+// TIUP LILIN SMOOTH + PESTA MERIAH
+function blowCandle() {
+  const flame = document.getElementById("flame");
+  const blowButton = document.getElementById("blowButton");
+  const continueButton = document.getElementById("continueButton");
+  const wishText = document.getElementById("wishText");
+  const mainCard = document.getElementById("mainCard");
+
+  if (flame.classList.contains("blowing") || flame.classList.contains("off")) {
+    return;
+  }
+
+  blowButton.disabled = true;
+  blowButton.style.opacity = ".5";
+  flame.classList.add("blowing");
+
+  setTimeout(() => {
+    flame.classList.add("off");
+    blowButton.style.display = "none";
+    mainCard.classList.add("celebrate");
+    wishText.textContent =
+      "Yeay! Happy Birthday Khaleeda! Semoga semua harapanmu terwujud! 🎉🌷✨";
+
+    spawnSurpriseFlowers();
+    launchConfetti(100);
+    launchBalloons(9);
+    launchFirework(20, 20);
+    setTimeout(() => launchFirework(80, 18), 300);
+    setTimeout(() => launchFirework(50, 14), 650);
+  }, 700);
+
+  setTimeout(() => {
+    continueButton.style.display = "inline-block";
+  }, 1750);
+}
+
+// PESAN ULANG TAHUN
+const pesan =
+`Happy Birthday, Khaleeda Syifaunnisa! 🎂✨
+
+Selamat bertambah usia, Khaleeda!
+
+Hari ini adalah hari spesial untukmu. Admin ADMIRABLE ingin menyampaikan doa dan harapan terbaik di hari bahagiamu.
+
+Semoga di usia yang baru ini, kamu selalu diberikan kesehatan, umur yang berkah, kebahagiaan, serta kemudahan dalam setiap langkah.
+
+Semoga semua impian dan cita-cita yang sedang kamu perjuangkan bisa tercapai satu per satu. Jangan pernah berhenti bermimpi dan teruslah menjadi pribadi yang baik, kuat, dan penuh semangat.
+
+Terima kasih sudah menjadi bagian dari keluarga besar ADMIRABLE. Banyak cerita dan kenangan yang telah menjadi bagian dari perjalanan angkatan kita.
+
+Meskipun suatu saat nanti kita akan sibuk dengan jalan masing-masing, semoga silaturahmi dan kebersamaan ini tetap terjaga.
+
+Nikmati hari spesialmu, Khaleeda. Semoga lebih banyak kebahagiaan, kesempatan baik, dan hal-hal indah yang datang dalam hidupmu.
+
+Once again, Happy Birthday!
+Wish you all the best! 🌷💫
+
+With love and best wishes,
+ADMIN ADMIRABLE 🤍`;
+
+// EFEK MENGETIK
+let typingStarted = false;
+
+function startTyping() {
+  if (typingStarted) return;
+
+  typingStarted = true;
+
+  const element = document.getElementById("message");
+  let index = 0;
+
+  function type() {
+    if (index < pesan.length) {
+      element.textContent += pesan.charAt(index);
+      index++;
+      setTimeout(type, 28);
+    }
+  }
+
+  type();
+}
+
+// EFEK BINTANG MELAYANG
+let sparkleStarted = false;
+
+function createSparkles() {
+  if (sparkleStarted) return;
+
+  sparkleStarted = true;
+
+  setInterval(() => {
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+    sparkle.textContent = "✦";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.bottom = "0";
+    sparkle.style.fontSize = (10 + Math.random() * 15) + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => {
+      sparkle.remove();
+    }, 5000);
+  }, 500);
+}
+</script>
+
+</body>
+</html>
